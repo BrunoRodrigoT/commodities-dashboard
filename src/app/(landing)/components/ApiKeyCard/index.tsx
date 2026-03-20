@@ -50,7 +50,7 @@ export default function ApiKeyCard() {
           >
             <Input
               control={control}
-              name="apiKey"
+              name="api_key"
               type="password"
               isPassword
               placeholder="API Key"

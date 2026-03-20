@@ -9,7 +9,7 @@ export default class CommoditiesService {
                 params: {
                     function: commodity,
                     interval,
-                    apikey: apiKey
+                    api_key: apiKey
                 },
             });
 

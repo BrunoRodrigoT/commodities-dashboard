@@ -28,7 +28,7 @@ export default function usePagination<T>({
   const totalPages: number = Math.ceil(initialData.length / itemsPerPage);
 
   const paginatedData = (): any[] => {
-    const startIndex: number = (currentPage - 1) * itemsPerPage;
+    const startIndex: number = (currentPage) * itemsPerPage;
     const endIndex: number = startIndex + itemsPerPage;
     return initialData.slice(startIndex, endIndex);
   };
