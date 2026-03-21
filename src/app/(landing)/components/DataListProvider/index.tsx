@@ -10,7 +10,7 @@ import CommoditiesService from "@/services/commodities.service";
 import { useForm } from "react-hook-form";
 import { SelectField } from "@/components/SelectField";
 import { useApiKey } from "@/stores/ApiKeyState";
-import toast from "@/utils/toast";
+import { handleQuoteErrors } from "@/utils/toast";
 
 export default function DataListProvider() {
   const { apiKey } = useApiKey();
@@ -61,21 +61,7 @@ export default function DataListProvider() {
     ];
 
     queries.forEach(({ name, data }) => {
-      if (!data) return;
-
-      if ((data as any)["Error Message"]) {
-        toast({
-          type: "error",
-          message: `${name}: ${(data as any)["Error Message"]}`,
-        });
-      }
-
-      if ((data as any)["Information"]) {
-        toast({
-          type: "info",
-          message: `${name}: ${(data as any)["Information"]}`,
-        });
-      }
+      if (data) handleQuoteErrors(name, data as never);
     });
   }, [wheat.data, corn.data]);
 

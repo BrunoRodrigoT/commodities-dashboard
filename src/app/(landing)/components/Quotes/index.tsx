@@ -6,7 +6,7 @@ import QuoteService from "@/services/quote.service";
 import { useQueries } from "@tanstack/react-query";
 import { DollarSign, TrendingUp, Wheat } from "lucide-react";
 import { useApiKey } from "@/stores/ApiKeyState";
-import toast from "@/utils/toast";
+import { handleQuoteErrors } from "@/utils/toast";
 
 export default function Quotes() {
   const { apiKey } = useApiKey();
@@ -45,21 +45,7 @@ export default function Quotes() {
     ];
 
     quotes.forEach(({ name, data }) => {
-      if (!data) return;
-
-      if ((data as never)["Error Message"]) {
-        toast({
-          type: "error",
-          message: `${name}: ${(data as never)["Error Message"]}`,
-        });
-      }
-
-      if ((data as never)["Information"]) {
-        toast({
-          type: "info",
-          message: `${name}: ${(data as never)["Information"]}`,
-        });
-      }
+      if (data) handleQuoteErrors(name, data as never);
     });
   }, [wheatQuote.data, cornQuote.data, dollarQuote.data]);
 
