@@ -25,14 +25,14 @@ export default function DataListProvider() {
   const [wheat, corn] = useQueries({
     queries: [
       {
-        queryKey: ["wheat"],
+        queryKey: ["wheat", watch("interval"), apiKey],
         queryFn: () =>
           CommoditiesService.get("WHEAT", watch("interval"), apiKey),
         retry: false,
         enabled: apiKey !== "",
       },
       {
-        queryKey: ["corn"],
+        queryKey: ["corn", watch("interval"), apiKey],
         queryFn: () =>
           CommoditiesService.get("CORN", watch("interval"), apiKey),
         retry: false,

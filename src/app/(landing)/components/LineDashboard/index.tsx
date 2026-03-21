@@ -26,8 +26,8 @@ export default function LineDashboard({ isLoading, data }: Props) {
         </CardHeader>
         <LineChart
           data={data}
-          layout="vertical"
-          x={{ }}
+          layout="horizontal"
+          x={{ dataKey: "date" }}
           y={{ }}
           lines={[
             { key: "Global Price of Wheat", color: "#4ade80" },

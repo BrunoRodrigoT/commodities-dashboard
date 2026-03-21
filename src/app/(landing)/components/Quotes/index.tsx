@@ -47,10 +47,10 @@ export default function Quotes() {
     quotes.forEach(({ name, data }) => {
       if (!data) return;
 
-      if ((data as never)["ErrorMessage"]) {
+      if ((data as never)["Error Message"]) {
         toast({
           type: "error",
-          message: `${name}: ${(data as never)["ErrorMessage"]}`,
+          message: `${name}: ${(data as never)["Error Message"]}`,
         });
       }
 
@@ -66,21 +66,21 @@ export default function Quotes() {
   return (
     <section className="flex flex-row gap-4 w-full items-center justify-center max-lg:flex-col ">
       <CommoditsCard
-        data={wheatQuote.data?.["Global_Quote"] || {}}
+        data={wheatQuote.data?.["Global Quote"] || {}}
         loading={wheatQuote.isLoading}
         icon={Wheat}
         className="border-2 border-success-200 bg-success-100 dark:bg-success-900 dark:border-success-800 "
         iconClassName="text-success-600 dark:text-success-200 size-8"
       />
       <CommoditsCard
-        data={cornQuote.data?.["Global_Quote"] || {}}
+        data={cornQuote.data?.["Global Quote"] || {}}
         loading={cornQuote.isLoading}
         icon={TrendingUp}
         className="border-2 border-warning-200 bg-warning-50 dark:bg-warning-900 dark:border-warning-800 "
         iconClassName="text-warning-600 dark:text-warning-200 size-8"
       />
       <CommoditsCard
-        data={dollarQuote.data?.["Global_Quote"] || {}}
+        data={dollarQuote.data?.["Global Quote"] || {}}
         loading={dollarQuote.isLoading}
         icon={DollarSign}
         className="border-2 border-info-200 bg-info-100 dark:bg-info-900 dark:border-info-800 "
