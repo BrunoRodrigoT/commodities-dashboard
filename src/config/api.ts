@@ -9,6 +9,11 @@ api.interceptors.response.use(
     (response) => {
         if (response.data?.Information) {
             useApiKey.getState().setLimitExceeded(true);
+            useApiKey.getState().setLimitMessage(response.data.Information);
+        }
+        if (response.data?.["Error Message"]) {
+            useApiKey.getState().setLimitExceeded(true);
+            useApiKey.getState().setLimitMessage(response.data["Error Message"]);
         }
         return response;
     },
